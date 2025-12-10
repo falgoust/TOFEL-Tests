@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TOEFL & TOEIC Prep Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f7ff;
+      --primary: #4c7cff;
+      --primary-light: #e0e8ff;
+      --accent: #2db397;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --card-bg: #ffffff;
+      --radius-lg: 18px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    nav a {
+      padding: 4px 0;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-highlight {
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 45px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      border: 1px solid var(--primary-light);
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, #ffffff, #e4ecff);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-card h2 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .hero-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.04);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+    }
+
+    .score-row strong {
+      font-size: 1rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.3);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      width: 64%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+
+    /* SECTIONS */
+    section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      gap: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    /* TEST OVERVIEW */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+      padding: 16px 18px;
+      font-size: 0.9rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card ul {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .card ul li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .skill-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-name {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .skill-level {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .skill-card a {
+      margin-top: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+      background: var(--primary-light);
+      color: var(--primary);
+      cursor: pointer;
+      text-align: center;
+      display: inline-block;
+    }
+
+    /* STUDY PLANS */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .plan-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 18px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .plan-tag {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .plan-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .plan-card ul {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .plan-card ul li::before {
+      content: "✓ ";
+      color: var(--accent);
+    }
+
+    /* RESOURCES */
+    .resource-list {
+      display: grid;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .resource-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .resource-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .resource-link {
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    /* PRACTICE BLOCKS */
+    .practice-section {
+      background: #eef3ff;
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    .practice-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .practice-block {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 16px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+    }
+
+    .practice-block h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .practice-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .practice-passage {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      margin-bottom: 8px;
+    }
+
+    .practice-questions {
+      font-size: 0.8rem;
+    }
+
+    .practice-questions p {
+      margin: 6px 0 4px;
+    }
+
+    .practice-questions label {
+      display: block;
+      margin-left: 8px;
+    }
+
+    .speaking-list {
+      list-style: decimal;
+      margin-left: 16px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .speaking-timer {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .speaking-timer button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .speaking-timer-display {
+      color: var(--muted);
+      min-width: 110px;
+    }
+
+    /* CONTACT */
+    .contact-card {
+      background: linear-gradient(135deg, #ffffff, #e0f7f2);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 20px;
+      display: grid;
+      gap: 14px;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+      align-items: center;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 2px;
+    }
+
+    .contact-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.8rem;
+    }
+
+    input {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.2);
+    }
+
+    .contact-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .practice-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+      .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .plan-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">EN</div>
+        Prep Hub
+      </div>
+      <nav>
+        <a href="#overview">Tests</a>
+        <a href="#skills">Skills</a>
+        <a href="#plans">Study Plans</a>
+        <a href="#practice">Practice</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Newsletter</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-highlight">Daily practice. Real progress.</div>
+        <h1>TOEFL & TOEIC Prep Hub</h1>
+        <p>
+          Build strong reading, listening, speaking, and writing skills with short,
+          focused practice designed for busy students.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'});">
+            Start Practicing
+          </button>
+          <button class="btn-ghost" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'});">
+            View 30-Day Study Plan
+          </button>
+        </div>
+        <div class="hero-meta">
+          ⭐ Great for self-learners | ⏱ 15–30 minutes a day
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h2>Your current English prep “snapshot”</h2>
+        <p style="font-size: 0.85rem; color: var(--muted);">
+          Use this website as a simple dashboard: practice a skill, track your
+          confidence, and move closer to your target score.
+        </p>
+        <div class="hero-tag-row">
+          <span class="chip">TOEFL goal: 90+</span>
+          <span class="chip">TOEIC goal: 800+</span>
+          <span class="chip">Daily practice streak: 0 🔁</span>
+        </div>
+        <div class="score-row">
+          <div>
+            <div style="font-size: 0.8rem; color: var(--muted);">
+              Estimated readiness
+            </div>
+            <strong>Intermediate</strong>
+          </div>
+          <div style="flex: 1; margin-left: 12px;">
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div style="text-align: right; font-size: 0.75rem; color: var(--muted); margin-top: 2px;">
+              Keep going 🔓
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TEST OVERVIEW -->
+    <section id="overview">
+      <div class="section-header">
+        <h2>Which exam are you preparing for?</h2>
+        <p>
+          TOEFL focuses more on academic English for university settings.
+          TOEIC focuses more on workplace and business English. Many students
+          choose to prepare for both.
+        </p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-title-row">
+            <h3>TOEFL</h3>
+            <span class="pill">Academic English</span>
+          </div>
+          <p>
+            Ideal if you plan to study at an English-speaking university or
+            need proof of academic English proficiency.
+          </p>
+          <ul>
+            <li>Reading academic passages</li>
+            <li>Listening to lectures and conversations</li>
+            <li>Speaking about familiar and academic topics</li>
+            <li>Writing essays with clear structure</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-title-row">
+            <h3>TOEIC</h3>
+            <span class="pill">Business English</span>
+          </div>
+          <p>
+            Designed for workplace communication: offices, meetings, emails,
+            presentations, and international business.
+          </p>
+          <ul>
+            <li>Understanding business emails & reports</li>
+            <li>Listening to calls, meetings, announcements</li>
+            <li>Polite and professional language</li>
+            <li>Clear communication at work</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <h2>Train each skill with focused practice</h2>
+        <p>
+          Start with your weakest area or rotate skills each day. Use the buttons
+          below to jump to sample practice activities.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div>
+            <div class="skill-name">Reading</div>
+            <div class="skill-level">Passages & question types</div>
+            <p>
+              Practice skimming, scanning, and understanding main ideas, details,
+              and inferences.
+            </p>
+          </div>
+          <a href="#reading-practice">Open reading practice</a>
+        </article>
+
+        <article class="skill-card">
+          <div>
+            <div class="skill-name">Listening</div>
+            <div class="skill-level">Lectures, talks, conversations</div>
+            <p>
+              Improve your note-taking and learn to catch key words, transitions,
+              and attitudes.
+            </p>
+          </div>
+          <a href="#listening-practice">Open listening practice</a>
+        </article>
+
+        <article class="skill-card">
+          <div>
+            <div class="skill-name">Speaking</div>
+            <div class="skill-level">Clear & organized answers</div>
+            <p>
+              Use simple structures, speak calmly, and practice using a 45–60
+              second timer.
+            </p>
+          </div>
+          <a href="#speaking-practice">Open speaking prompts</a>
+        </article>
+
+        <article class="skill-card">
+          <div>
+            <div class="skill-name">Writing</div>
+            <div class="skill-level">Task types & templates</div>
+            <p>
+              Practice introductions, clear paragraphs, transitions, and short
+              conclusions.
+            </p>
+          </div>
+          <a href="#writing-practice">Open writing tasks</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- STUDY PLANS -->
+    <section id="plans">
+      <div class="section-header">
+        <h2>Choose a simple study plan</h2>
+        <p>
+          You don’t need to study all day. Consistent small sessions are more
+          powerful than one long session once a week.
+        </p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan-card">
+          <div class="plan-tag">New to the tests</div>
+          <h3>Beginner – 30 days</h3>
+          <ul>
+            <li>10–15 mins reading or listening</li>
+            <li>Learn 5–10 new words a day</li>
+            <li>1 short speaking answer every 2 days</li>
+            <li>1 short paragraph per week</li>
+          </ul>
+        </article>
+
+        <article class="plan-card">
+          <div class="plan-tag">Some experience</div>
+          <h3>Intermediate – 30 days</h3>
+          <ul>
+            <li>20 mins mixed reading & listening</li>
+            <li>1 timed speaking task per day</li>
+            <li>1 short writing task every 3 days</li>
+            <li>Review common question types</li>
+          </ul>
+        </article>
+
+        <article class="plan-card">
+          <div class="plan-tag">Chasing a high score</div>
+          <h3>Advanced – 30 days</h3>
+          <ul>
+            <li>Full-length practice sets weekly</li>
+            <li>Daily timed speaking & writing</li>
+            <li>Focus on accuracy & consistency</li>
+            <li>Targeted review of weak skills</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRACTICE EXAMPLES -->
+    <section id="practice">
+      <div class="section-header">
+        <h2>Sample TOEFL & TOEIC practice</h2>
+        <p>
+          Use these short examples to warm up each skill. You can replace the
+          content later with your own questions, audio, and tasks.
+        </p>
+      </div>
+
+      <div class="practice-section">
+        <div class="practice-grid">
+          <!-- READING PRACTICE -->
+          <article class="practice-block" id="reading-practice">
+            <h3>Reading practice</h3>
+            <div class="practice-label">TOEFL-style short passage & questions</div>
+            <div class="practice-passage">
+              <strong>Passage:</strong><br />
+              Many universities are moving part of their teaching online. Instead of
+              attending every class in person, students can watch recorded lectures,
+              join live video discussions, and submit assignments through digital
+              platforms. Supporters argue that this model offers more flexibility
+              for students who work or live far from campus. Critics, however, worry
+              that students may feel isolated and miss out on the social benefits of
+              a traditional campus.
+            </div>
+            <div class="practice-questions">
+              <p>1. What is the main idea of the passage?</p>
+              <label><input type="radio" name="r1" /> A. Universities are cancelling traditional classes completely.</label>
+              <label><input type="radio" name="r1" /> B. Online teaching offers flexibility but may reduce social interaction.</label>
+              <label><input type="radio" name="r1" /> C. Students prefer recorded lectures to live classes.</label>
+              <label><input type="radio" name="r1" /> D. Digital platforms are too expensive for most universities.</label>
+
+              <p>2. According to the passage, supporters of online teaching believe that it:</p>
+              <label><input type="radio" name="r2" /> A. makes students more disciplined.</label>
+              <label><input type="radio" name="r2" /> B. allows students to avoid exams.</label>
+              <label><input type="radio" name="r2" /> C. gives students more flexibility.</label>
+              <label><input type="radio" name="r2" /> D. solves all campus problems.</label>
+
+              <p>3. The word <em>isolated</em> in the passage is closest in meaning to:</p>
+              <label><input type="radio" name="r3" /> A. bored</label>
+              <label><input type="radio" name="r3" /> B. lonely</label>
+              <label><input type="radio" name="r3" /> C. confused</label>
+              <label><input type="radio" name="r3" /> D. relaxed</label>
+            </div>
+          </article>
+
+          <!-- LISTENING PRACTICE -->
+          <article class="practice-block" id="listening-practice">
+            <h3>Listening practice</h3>
+            <div class="practice-label">TOEIC-style short announcement (audio + questions)</div>
+            <p style="font-size: 0.8rem; color: var(--muted);">
+              Tip: record your own audio and upload it, then replace the <code>src</code> value below
+              with your file link.
+            </p>
+            <audio controls style="width: 100%; margin: 6px 0 8px;">
+              <source src="your-audio-file.mp3" type="audio/mpeg" />
+              Your browser does not support the audio element.
+            </audio>
+            <div class="practice-passage">
+              <strong>Script (example):</strong><br />
+              “Attention all staff: the weekly project meeting has been moved from
+              3 p.m. to 4 p.m. this Friday due to a scheduling conflict with our
+              clients. We will still meet in Conference Room B, and team leaders
+              should be prepared to give a short update on their current projects.
+              Thank you for your flexibility.”
+            </div>
+            <div class="practice-questions">
+              <p>1. What is the main purpose of the announcement?</p>
+              <label><input type="radio" name="l1" /> A. To cancel the weekly meeting</label>
+              <label><input type="radio" name="l1" /> B. To change the time of the meeting</label>
+              <label><input type="radio" name="l1" /> C. To move the meeting to a different building</label>
+              <label><input type="radio" name="l1" /> D. To announce a new project</label>
+
+              <p>2. When will the meeting now take place?</p>
+              <label><input type="radio" name="l2" /> A. 3 p.m. on Thursday</label>
+              <label><input type="radio" name="l2" /> B. 4 p.m. on Thursday</label>
+              <label><input type="radio" name="l2" /> C. 3 p.m. on Friday</label>
+              <label><input type="radio" name="l2" /> D. 4 p.m. on Friday</label>
+
+              <p>3. What are team leaders asked to do?</p>
+              <label><input type="radio" name="l3" /> A. Cancel their client meetings</label>
+              <label><input type="radio" name="l3" /> B. Bring printed reports for all staff</label>
+              <label><input type="radio" name="l3" /> C. Give a short update on projects</label>
+              <label><input type="radio" name="l3" /> D. Reschedule the meeting again</label>
+            </div>
+          </article>
+
+          <!-- SPEAKING PRACTICE -->
+          <article class="practice-block" id="speaking-practice">
+            <h3>Speaking practice</h3>
+            <div class="practice-label">45–60 second speaking prompts</div>
+            <p style="font-size: 0.8rem; color: var(--muted);">
+              Choose one question, take 15 seconds to prepare, then speak for
+              45–60 seconds.
+            </p>
+            <ol class="speaking-list">
+              <li>
+                Describe a time when you had to learn a new skill quickly. What was
+                the situation, and what did you do?
+              </li>
+              <li>
+                Some people prefer studying alone, while others like studying in
+                groups. Which do you prefer, and why?
+              </li>
+              <li>
+                Your company is planning to offer English training. Explain one
+                type of training you would recommend and why it would be helpful.
+              </li>
+            </ol>
+            <div class="speaking-timer">
+              <button type="button" id="start-timer">Start 45-second timer</button>
+              <div class="speaking-timer-display" id="timer-display">Ready</div>
+            </div>
+          </article>
+
+          <!-- WRITING PRACTICE -->
+          <article class="practice-block" id="writing-practice">
+            <h3>Writing practice</h3>
+            <div class="practice-label">Short TOEFL & TOEIC-style tasks</div>
+            <p><strong>Task 1 – TOEFL-style (Integrated idea, but simplified)</strong></p>
+            <p style="font-size: 0.8rem; color: var(--muted);">
+              Read the online-learning passage in the Reading practice box. Write
+              a short response (120–150 words) explaining:
+            </p>
+            <ul style="font-size: 0.8rem; color: var(--muted); margin-left: 16px; margin-bottom: 8px;">
+              <li>What the passage says about the advantages of online classes.</li>
+              <li>What concerns people still have about this model.</li>
+              <li>Your own opinion about mixing online and in-person learning.</li>
+            </ul>
+
+            <p><strong>Task 2 – TOEIC-style (Email writing)</strong></p>
+            <p style="font-size: 0.8rem; color: var(--muted);">
+              Your company has changed the time of a training workshop from Monday
+              morning to Wednesday afternoon. Write an email (80–120 words) to
+              your colleagues. Include:
+            </p>
+            <ul style="font-size: 0.8rem; color: var(--muted); margin-left: 16px;">
+              <li>The reason for the schedule change.</li>
+              <li>The new time and place.</li>
+              <li>What they should bring or prepare.</li>
+              <li>A polite closing.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <div class="section-header">
+        <h2>Resources and vocabulary ideas</h2>
+        <p>
+          Use this section as a starting point. You can later add links to
+          official practice tests, videos, and vocabulary decks.
+        </p>
+      </div>
+
+      <div class="resource-list">
+        <div class="resource-item">
+          <div>
+            <strong>Academic vocabulary list</strong>
+            <div class="resource-meta">Useful for TOEFL reading & writing</div>
+          </div>
+          <div class="resource-link">Download (coming soon)</div>
+        </div>
+
+        <div class="resource-item">
+          <div>
+            <strong>Business English phrases</strong>
+            <div class="resource-meta">Emails, meetings, presentations (TOEIC)</div>
+          </div>
+          <div class="resource-link">Download (coming soon)</div>
+        </div>
+
+        <div class="resource-item">
+          <div>
+            <strong>Common question types</strong>
+            <div class="resource-meta">
+              Reading, listening, speaking & writing task patterns
+            </div>
+          </div>
+          <div class="resource-link">View (coming soon)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-card">
+        <div>
+          <h3>Get weekly practice in your inbox</h3>
+          <p>
+            Receive short practice tasks, vocabulary ideas, and study reminders
+            for TOEFL and TOEIC directly by email.
+          </p>
+        </div>
+        <form>
+          <div class="field-group">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" />
+          </div>
+          <div class="field-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" />
+          </div>
+          <button class="btn-primary" type="submit">Join the list</button>
+          <div class="contact-note">
+            This is a demo form. You can connect it to a real email service later.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> TOEFL & TOEIC Prep Hub — Built with love for learners.
+    </footer>
+  </div>
+
+  <script>
+    // Show current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Simple 45-second speaking timer
+    let timerInterval;
+    const startBtn = document.getElementById("start-timer");
+    const display = document.getElementById("timer-display");
+
+    if (startBtn && display) {
+      startBtn.addEventListener("click", () => {
+        let remaining = 45;
+        display.textContent = remaining + " seconds left";
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          remaining--;
+          if (remaining <= 0) {
+            clearInterval(timerInterval);
+            display.textContent = "Time's up! 🎤";
+          } else {
+            display.textContent = remaining + " seconds left";
+          }
+        }, 1000);
+      });
+    }
+  </script>
+</body>
+</html>
